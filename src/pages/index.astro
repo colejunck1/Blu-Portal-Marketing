@@ -1,0 +1,717 @@
+---
+import { 
+  Check, 
+  X, 
+  Zap, 
+  Shield, 
+  Database, 
+  Activity,
+  Users,
+  FileCheck,
+  GitBranch,
+  Clock,
+  ArrowRight
+} from 'lucide-react';
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+	<head>
+    <meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/png" href="/bluportallogos/Blu Portal Icon Blue.png" />
+		<meta name="generator" content={Astro.generator} />
+    <title>Blu Portal - The Digital Nervous System for Modern Boat Building</title>
+    <meta name="description" content="Eliminate data silos and modernize the OEM-dealer relationship with Blu Portal's API-first platform for boat manufacturers." />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+	</head>
+  
+  <body class="bg-blu-navy text-slate-100 font-sans antialiased">
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <!-- Background effects -->
+      <div class="absolute inset-0 bg-gradient-to-br from-blu-navy via-blu-dark to-slate-dark"></div>
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-cyan-electric rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-glow rounded-full blur-3xl"></div>
+      </div>
+      
+      <!-- Navigation -->
+      <nav class="absolute top-0 left-0 right-0 z-50 px-6 py-6">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+          <div class="flex items-center">
+            <img 
+              src="/bluportallogos/Blu Portal Logo full width white.png" 
+              alt="Blu Portal" 
+              class="h-10 w-auto"
+            />
+          </div>
+          <div class="flex items-center gap-3">
+            <a 
+              href="https://app.bluportal.app/signup" 
+              target="_blank"
+              class="px-6 py-3 bg-cyan-electric text-blu-navy font-semibold rounded-lg hover:bg-cyan-bright transition-all hover:shadow-glow-cyan"
+            >
+              Start Free Trial
+            </a>
+            <a 
+              href="#demo" 
+              class="px-6 py-3 border border-slate-medium text-slate-200 font-semibold rounded-lg hover:border-cyan-electric hover:text-cyan-electric transition-all"
+            >
+              Book a Demo
+            </a>
+          </div>
+        </div>
+      </nav>
+      
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 text-center">
+        <h1 class="text-5xl md:text-7xl font-display font-black mb-6 leading-tight">
+          The Digital Nervous System<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-electric to-cyan-glow">
+            for Modern Boat Building
+          </span>
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+          Eliminate data silos. Modernize the OEM-dealer relationship. 
+          Replace legacy systems with an API-first platform built for the future.
+          <span class="block mt-2 text-cyan-electric font-semibold">Start your 15-day free trial today — no credit card required.</span>
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a 
+            href="https://app.bluportal.app/signup" 
+            target="_blank"
+            class="px-8 py-4 bg-cyan-electric text-blu-navy font-bold text-lg rounded-lg hover:bg-cyan-bright transition-all hover:shadow-glow-cyan inline-flex items-center group"
+          >
+            Start 15-Day Free Trial
+            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </a>
+          <a 
+            href="#demo" 
+            class="px-8 py-4 border-2 border-cyan-electric text-cyan-electric font-bold text-lg rounded-lg hover:bg-cyan-electric/10 transition-all"
+          >
+            Schedule a Demo
+          </a>
+        </div>
+        <p class="mt-4 text-sm text-slate-400">
+          No credit card required • Full access to all features
+        </p>
+        
+        <!-- Stats -->
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div class="bg-slate-dark/50 backdrop-blur-sm border border-slate-medium rounded-xl p-6">
+            <div class="text-4xl font-display font-bold text-cyan-electric mb-2">100%</div>
+            <div class="text-slate-300">API-First Architecture</div>
+          </div>
+          <div class="bg-slate-dark/50 backdrop-blur-sm border border-slate-medium rounded-xl p-6">
+            <div class="text-4xl font-display font-bold text-cyan-electric mb-2">Real-Time</div>
+            <div class="text-slate-300">Data Synchronization</div>
+          </div>
+          <div class="bg-slate-dark/50 backdrop-blur-sm border border-slate-medium rounded-xl p-6">
+            <div class="text-4xl font-display font-bold text-cyan-electric mb-2">Zero</div>
+            <div class="text-slate-300">Data Silos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section: Legacy Systems -->
+    <section class="relative py-24 bg-gradient-to-b from-blu-dark to-slate-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-display font-black mb-6">
+            Legacy Systems are <span class="text-red-400">Sinking Your Efficiency</span>
+          </h2>
+          <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+            Boat manufacturers are drowning in outdated software that creates bottlenecks, 
+            errors, and frustrated dealers. It's time to modernize.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- Pain Point 1 -->
+          <div class="bg-slate-dark/80 border border-red-900/50 rounded-xl p-8 hover:border-red-700/50 transition-colors">
+            <div class="w-12 h-12 bg-red-900/30 rounded-lg flex items-center justify-center mb-4">
+              <X className="w-6 h-6 text-red-400" />
+            </div>
+            <h3 class="text-2xl font-bold mb-3 text-red-300">Data Silos Everywhere</h3>
+            <p class="text-slate-300">
+              Factory systems don't talk to dealer systems. Quality data lives in spreadsheets. 
+              Warranty claims get lost in email chains. Every department operates in isolation.
+            </p>
+          </div>
+
+          <!-- Pain Point 2 -->
+          <div class="bg-slate-dark/80 border border-red-900/50 rounded-xl p-8 hover:border-red-700/50 transition-colors">
+            <div class="w-12 h-12 bg-red-900/30 rounded-lg flex items-center justify-center mb-4">
+              <Clock className="w-6 h-6 text-red-400" />
+            </div>
+            <h3 class="text-2xl font-bold mb-3 text-red-300">Slow, Manual Processes</h3>
+            <p class="text-slate-300">
+              Model year configurations take weeks to set up. Quality checkpoints rely on paper forms. 
+              Warranty processing is a manual nightmare that frustrates dealers and customers.
+            </p>
+          </div>
+
+          <!-- Pain Point 3 -->
+          <div class="bg-slate-dark/80 border border-red-900/50 rounded-xl p-8 hover:border-red-700/50 transition-colors">
+            <div class="w-12 h-12 bg-red-900/30 rounded-lg flex items-center justify-center mb-4">
+              <Database className="w-6 h-6 text-red-400" />
+            </div>
+            <h3 class="text-2xl font-bold mb-3 text-red-300">No Single Source of Truth</h3>
+            <p class="text-slate-300">
+              HIN tracking across multiple systems. Configuration changes that don't sync. 
+              Dealers working with outdated information. Who has the real data?
+            </p>
+          </div>
+
+          <!-- Pain Point 4 -->
+          <div class="bg-slate-dark/80 border border-red-900/50 rounded-xl p-8 hover:border-red-700/50 transition-colors">
+            <div class="w-12 h-12 bg-red-900/30 rounded-lg flex items-center justify-center mb-4">
+              <Users className="w-6 h-6 text-red-400" />
+            </div>
+            <h3 class="text-2xl font-bold mb-3 text-red-300">Dealer Frustration</h3>
+            <p class="text-slate-300">
+              Dealers can't get the information they need. Warranty submissions are confusing. 
+              No visibility into build status. The OEM-dealer relationship suffers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Grid Section -->
+    <section id="features" class="relative py-24 bg-blu-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-display font-black mb-6">
+            One Platform. <span class="text-cyan-electric">Complete Control.</span>
+          </h2>
+          <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+            Blu Portal integrates every aspect of boat manufacturing into a unified, 
+            modern platform that connects factory to dealer seamlessly.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Model Year Configuration -->
+          <div class="bg-gradient-to-br from-slate-dark to-blu-medium border border-slate-medium rounded-xl p-8 hover:border-cyan-electric/50 transition-all hover:shadow-glow-cyan group">
+            <div class="w-14 h-14 bg-cyan-electric/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-cyan-electric/20 transition-colors">
+              <GitBranch className="w-7 h-7 text-cyan-electric" />
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Model Year Configuration</h3>
+            <p class="text-slate-300 mb-6">
+              Advanced tools for managing complex boat builds. Configure models, options, 
+              and pricing with drag-and-drop simplicity. Update dealers instantly.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Visual configuration builder</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Real-time dealer updates</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Option dependency management</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Quality Management System -->
+          <div class="bg-gradient-to-br from-slate-dark to-blu-medium border border-slate-medium rounded-xl p-8 hover:border-cyan-electric/50 transition-all hover:shadow-glow-cyan group">
+            <div class="w-14 h-14 bg-cyan-electric/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-cyan-electric/20 transition-colors">
+              <Shield className="w-7 h-7 text-cyan-electric" />
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Quality Management (QMS)</h3>
+            <p class="text-slate-300 mb-6">
+              Rigorous quality tracking from the mold to the marina. Digital checkpoints, 
+              task assignments, and comprehensive audit trails for every hull.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Per-hull task tracking</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">HIN tracking & traceability</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Digital quality checkpoints</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Warranty & Service -->
+          <div class="bg-gradient-to-br from-slate-dark to-blu-medium border border-slate-medium rounded-xl p-8 hover:border-cyan-electric/50 transition-all hover:shadow-glow-cyan group">
+            <div class="w-14 h-14 bg-cyan-electric/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-cyan-electric/20 transition-colors">
+              <FileCheck className="w-7 h-7 text-cyan-electric" />
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Warranty & Service</h3>
+            <p class="text-slate-300 mb-6">
+              Seamless claim management that doesn't frustrate dealers. Automated workflows, 
+              instant approvals, and complete transparency from submission to resolution.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">One-click claim submission</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Automated approval workflows</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Real-time status tracking</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Modern API -->
+          <div class="bg-gradient-to-br from-slate-dark to-blu-medium border border-slate-medium rounded-xl p-8 hover:border-cyan-electric/50 transition-all hover:shadow-glow-cyan group">
+            <div class="w-14 h-14 bg-cyan-electric/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-cyan-electric/20 transition-colors">
+              <Zap className="w-7 h-7 text-cyan-electric" />
+            </div>
+            <h3 class="text-2xl font-bold mb-4">API-First Platform</h3>
+            <p class="text-slate-300 mb-6">
+              Eliminate data silos with a modern REST API. Connect your ERP, accounting, 
+              and dealer systems. Build custom integrations in hours, not months.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">RESTful API architecture</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Webhook notifications</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Comprehensive documentation</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Real-Time Sync -->
+          <div class="bg-gradient-to-br from-slate-dark to-blu-medium border border-slate-medium rounded-xl p-8 hover:border-cyan-electric/50 transition-all hover:shadow-glow-cyan group">
+            <div class="w-14 h-14 bg-cyan-electric/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-cyan-electric/20 transition-colors">
+              <Activity className="w-7 h-7 text-cyan-electric" />
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Real-Time Data Sync</h3>
+            <p class="text-slate-300 mb-6">
+              Factory and dealers always have the same information. Configuration changes, 
+              build updates, and inventory levels sync instantly across all systems.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Instant data propagation</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Conflict-free synchronization</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Offline capability</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dealer Portal -->
+          <div class="bg-gradient-to-br from-slate-dark to-blu-medium border border-slate-medium rounded-xl p-8 hover:border-cyan-electric/50 transition-all hover:shadow-glow-cyan group">
+            <div class="w-14 h-14 bg-cyan-electric/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-cyan-electric/20 transition-colors">
+              <Users className="w-7 h-7 text-cyan-electric" />
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Dealer Portal</h3>
+            <p class="text-slate-300 mb-6">
+              Give dealers the tools they deserve. Beautiful, modern interface for ordering, 
+              tracking builds, managing inventory, and submitting warranty claims.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Intuitive order management</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Build status visibility</span>
+              </li>
+              <li class="flex items-start">
+                <Check className="w-5 h-5 text-cyan-electric mr-2 mt-0.5 flex-shrink-0" />
+                <span class="text-sm text-slate-300">Mobile-responsive design</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modern vs Legacy Comparison -->
+    <section class="relative py-24 bg-gradient-to-b from-slate-dark to-blu-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-display font-black mb-6">
+            Modern vs. <span class="text-red-400">Legacy</span>
+          </h2>
+          <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+            See how Blu Portal stacks up against outdated, DealersCircle-style systems
+          </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto overflow-hidden rounded-2xl border border-slate-medium">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead>
+                <tr class="bg-slate-dark border-b border-slate-medium">
+                  <th class="text-left p-6 font-display text-lg">Feature</th>
+                  <th class="text-center p-6 font-display text-lg">
+                    <div class="flex items-center justify-center space-x-2">
+                      <img 
+                        src="/bluportallogos/Blu Portal Icon Blue.png" 
+                        alt="Blu Portal" 
+                        class="w-6 h-6"
+                      />
+                      <span class="text-cyan-electric">Blu Portal</span>
+                    </div>
+                  </th>
+                  <th class="text-center p-6 font-display text-lg text-red-400">Legacy Systems</th>
+                </tr>
+              </thead>
+              <tbody class="bg-blu-medium/30">
+                <tr class="border-b border-slate-medium/50">
+                  <td class="p-6 font-medium">API-First Architecture</td>
+                  <td class="p-6 text-center">
+                    <div class="flex justify-center">
+                      <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <Check className="w-5 h-5 text-green-400" />
+                      </div>
+                    </div>
+                  </td>
+                  <td class="p-6 text-center">
+                    <div class="flex justify-center">
+                      <div class="w-8 h-8 bg-red-500/20 rounded-full flex items-center justify-center">
+                        <X className="w-5 h-5 text-red-400" />
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="border-b border-slate-medium/50">
+                  <td class="p-6 font-medium">Real-Time Data Sync</td>
+                  <td class="p-6 text-center">
+                    <div class="flex justify-center">
+                      <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <Check className="w-5 h-5 text-green-400" />
+                      </div>
+                    </div>
+                  </td>
+                  <td class="p-6 text-center">
+                    <span class="text-red-400 text-sm">Manual exports only</span>
+                  </td>
+                </tr>
+                <tr class="border-b border-slate-medium/50">
+                  <td class="p-6 font-medium">Modern UI/UX</td>
+                  <td class="p-6 text-center">
+                    <div class="flex justify-center">
+                      <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <Check className="w-5 h-5 text-green-400" />
+                      </div>
+                    </div>
+                  </td>
+                  <td class="p-6 text-center">
+                    <span class="text-red-400 text-sm">2000s-era interface</span>
+                  </td>
+                </tr>
+                <tr class="border-b border-slate-medium/50">
+                  <td class="p-6 font-medium">Mobile Responsive</td>
+                  <td class="p-6 text-center">
+                    <div class="flex justify-center">
+                      <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <Check className="w-5 h-5 text-green-400" />
+                      </div>
+                    </div>
+                  </td>
+                  <td class="p-6 text-center">
+                    <div class="flex justify-center">
+                      <div class="w-8 h-8 bg-red-500/20 rounded-full flex items-center justify-center">
+                        <X className="w-5 h-5 text-red-400" />
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="border-b border-slate-medium/50">
+                  <td class="p-6 font-medium">Automated Workflows</td>
+                  <td class="p-6 text-center">
+                    <div class="flex justify-center">
+                      <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <Check className="w-5 h-5 text-green-400" />
+                      </div>
+                    </div>
+                  </td>
+                  <td class="p-6 text-center">
+                    <span class="text-red-400 text-sm">Mostly manual</span>
+                  </td>
+                </tr>
+                <tr class="border-b border-slate-medium/50">
+                  <td class="p-6 font-medium">Cloud-Native</td>
+                  <td class="p-6 text-center">
+                    <div class="flex justify-center">
+                      <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <Check className="w-5 h-5 text-green-400" />
+                      </div>
+                    </div>
+                  </td>
+                  <td class="p-6 text-center">
+                    <span class="text-red-400 text-sm">On-premise servers</span>
+                  </td>
+                </tr>
+                <tr class="border-b border-slate-medium/50">
+                  <td class="p-6 font-medium">Instant Updates</td>
+                  <td class="p-6 text-center">
+                    <span class="text-green-400 text-sm">Zero downtime</span>
+                  </td>
+                  <td class="p-6 text-center">
+                    <span class="text-red-400 text-sm">Hours of maintenance</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-6 font-medium">Customer Support</td>
+                  <td class="p-6 text-center">
+                    <span class="text-green-400 text-sm">24/7 dedicated team</span>
+                  </td>
+                  <td class="p-6 text-center">
+                    <span class="text-red-400 text-sm">Limited hours</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a 
+              href="https://app.bluportal.app/signup" 
+              target="_blank"
+              class="inline-flex items-center px-8 py-4 bg-cyan-electric text-blu-navy font-bold text-lg rounded-lg hover:bg-cyan-bright transition-all hover:shadow-glow-cyan group"
+            >
+              Start Free Trial
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a 
+              href="#demo" 
+              class="inline-flex items-center px-8 py-4 border-2 border-cyan-electric text-cyan-electric font-bold text-lg rounded-lg hover:bg-cyan-electric/10 transition-all"
+            >
+              Schedule a Demo
+            </a>
+          </div>
+          <p class="text-sm text-slate-400">15-day free trial • No credit card required</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="relative py-24 bg-blu-dark">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-display font-black mb-6">
+            Trusted by <span class="text-cyan-electric">Industry Leaders</span>
+          </h2>
+          <p class="text-xl text-slate-300">
+            Join the boat manufacturers modernizing their operations with Blu Portal
+          </p>
+        </div>
+
+        <!-- Logo Grid (Placeholders) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+          <div class="bg-slate-dark/50 border border-slate-medium rounded-xl p-8 flex items-center justify-center h-32 hover:border-cyan-electric/50 transition-colors">
+            <span class="text-slate-400 font-display text-xl">MARINETECH</span>
+          </div>
+          <div class="bg-slate-dark/50 border border-slate-medium rounded-xl p-8 flex items-center justify-center h-32 hover:border-cyan-electric/50 transition-colors">
+            <span class="text-slate-400 font-display text-xl">AQUACRAFT</span>
+          </div>
+          <div class="bg-slate-dark/50 border border-slate-medium rounded-xl p-8 flex items-center justify-center h-32 hover:border-cyan-electric/50 transition-colors">
+            <span class="text-slate-400 font-display text-xl">WAVE DYNAMICS</span>
+          </div>
+          <div class="bg-slate-dark/50 border border-slate-medium rounded-xl p-8 flex items-center justify-center h-32 hover:border-cyan-electric/50 transition-colors">
+            <span class="text-slate-400 font-display text-xl">NAUTILUS OEM</span>
+          </div>
+        </div>
+
+        <!-- Testimonial -->
+        <div class="mt-16 max-w-4xl mx-auto bg-gradient-to-br from-slate-dark to-blu-medium border border-cyan-electric/30 rounded-2xl p-10">
+          <div class="flex items-start space-x-4 mb-6">
+            <div class="w-16 h-16 bg-cyan-electric/20 rounded-full flex items-center justify-center flex-shrink-0">
+              <Users className="w-8 h-8 text-cyan-electric" />
+            </div>
+            <div>
+              <p class="text-lg text-slate-200 italic mb-4">
+                "Blu Portal transformed our entire operation. We went from tracking quality issues 
+                in spreadsheets to having real-time visibility across every hull in production. 
+                Our dealers are happier, our warranty costs are down, and we're building boats faster than ever."
+              </p>
+              <div class="font-bold text-cyan-electric">Michael Stevens</div>
+              <div class="text-slate-400">VP of Operations, MarineTech Industries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section id="demo" class="relative py-32 bg-gradient-to-br from-blu-navy via-blu-dark to-slate-dark overflow-hidden">
+      <!-- Background effects -->
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-electric rounded-full blur-3xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-5xl md:text-6xl font-display font-black mb-6">
+          Ready to <span class="text-cyan-electric">Modernize</span>?
+        </h2>
+        <p class="text-xl md:text-2xl text-slate-300 mb-8 max-w-2xl mx-auto">
+          Start your 15-day free trial today. No credit card required. Full access to all features.
+        </p>
+
+        <!-- Primary CTA -->
+        <div class="mb-12">
+          <a 
+            href="https://app.bluportal.app/signup" 
+            target="_blank"
+            class="inline-flex items-center px-10 py-5 bg-cyan-electric text-blu-navy font-bold text-xl rounded-lg hover:bg-cyan-bright transition-all hover:shadow-glow-cyan-lg group mb-4"
+          >
+            Start Your Free Trial Now
+            <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-1 transition-transform" />
+          </a>
+          <p class="text-sm text-slate-400 mb-6">Or schedule a personalized demo below</p>
+        </div>
+
+        <!-- Demo Form -->
+        <div class="bg-slate-dark/80 backdrop-blur-sm border border-slate-medium rounded-2xl p-10 max-w-2xl mx-auto">
+          <form class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="text-left">
+                <label class="block text-sm font-medium text-slate-300 mb-2">First Name</label>
+                <input 
+                  type="text" 
+                  class="w-full px-4 py-3 bg-blu-navy border border-slate-medium rounded-lg focus:outline-none focus:border-cyan-electric text-white"
+                  placeholder="John"
+                />
+              </div>
+              <div class="text-left">
+                <label class="block text-sm font-medium text-slate-300 mb-2">Last Name</label>
+                <input 
+                  type="text" 
+                  class="w-full px-4 py-3 bg-blu-navy border border-slate-medium rounded-lg focus:outline-none focus:border-cyan-electric text-white"
+                  placeholder="Smith"
+                />
+              </div>
+            </div>
+            <div class="text-left">
+              <label class="block text-sm font-medium text-slate-300 mb-2">Work Email</label>
+              <input 
+                type="email" 
+                class="w-full px-4 py-3 bg-blu-navy border border-slate-medium rounded-lg focus:outline-none focus:border-cyan-electric text-white"
+                placeholder="john.smith@boatcompany.com"
+              />
+            </div>
+            <div class="text-left">
+              <label class="block text-sm font-medium text-slate-300 mb-2">Company Name</label>
+              <input 
+                type="text" 
+                class="w-full px-4 py-3 bg-blu-navy border border-slate-medium rounded-lg focus:outline-none focus:border-cyan-electric text-white"
+                placeholder="Boat Manufacturing Inc."
+              />
+            </div>
+            <div class="text-left">
+              <label class="block text-sm font-medium text-slate-300 mb-2">Phone Number</label>
+              <input 
+                type="tel" 
+                class="w-full px-4 py-3 bg-blu-navy border border-slate-medium rounded-lg focus:outline-none focus:border-cyan-electric text-white"
+                placeholder="(555) 123-4567"
+              />
+            </div>
+            <button 
+              type="submit"
+              class="w-full px-8 py-4 bg-cyan-electric text-blu-navy font-bold text-lg rounded-lg hover:bg-cyan-bright transition-all hover:shadow-glow-cyan-lg"
+            >
+              Schedule Your Demo
+            </button>
+          </form>
+          <p class="mt-6 text-sm text-slate-400">
+            We'll respond within 24 hours to schedule a personalized demo
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Footer CTA -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 bg-slate-dark/95 backdrop-blur-md border-t border-slate-medium py-4 px-6 z-50 hidden">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-lg">Ready to eliminate data silos?</div>
+          <div class="text-sm text-slate-400">Start your 15-day free trial • No credit card required</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a 
+            href="https://app.bluportal.app/signup" 
+            target="_blank"
+            class="px-6 py-3 bg-cyan-electric text-blu-navy font-bold rounded-lg hover:bg-cyan-bright transition-all hover:shadow-glow-cyan"
+          >
+            Start Free Trial
+          </a>
+          <a 
+            href="#demo" 
+            class="px-6 py-3 border border-slate-medium text-slate-200 font-semibold rounded-lg hover:border-cyan-electric hover:text-cyan-electric transition-all"
+          >
+            Book a Demo
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sticky CTA appears on scroll
+      const stickyCTA = document.getElementById('sticky-cta');
+      const demoSection = document.getElementById('demo');
+      
+      window.addEventListener('scroll', () => {
+        if (stickyCTA && demoSection) {
+          const scrollPosition = window.scrollY + window.innerHeight;
+          const demoPosition = demoSection.offsetTop;
+          
+          if (window.scrollY > 800 && scrollPosition < demoPosition) {
+            stickyCTA.classList.remove('hidden');
+          } else {
+            stickyCTA.classList.add('hidden');
+          }
+        }
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    </script>
+	</body>
+</html>
